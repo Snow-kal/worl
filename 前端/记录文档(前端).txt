@@ -1,0 +1,76 @@
+思路：先设置背景图片，之后做出搜索框的大概样式（先使用文本来替代原有的图片按钮）后设置圆角。注意到题目有半透明黑色层来突出文本，后去实现半透明黑色层。之后先决定把静态内容搞完。之后去实现搜索发现的标签。在实现自动换行，文本过长省略以及让其不自动换行后开始实现时间显示。先将时间显示分为2各部分，即时间和日期，放于HTML上，后获取时间与日期，成功搞定后去实现图片按钮以及搜索引擎。将它们实现之后把去实现搜索发现的tag的导入搜索框。下一步去实现返回上一条搜索记录和随机热门词条。把搜索引擎的选择放在左上角。成功啦！
+
+（括号内出现AI即其使用AI问答[deepseek]，详细对话在AI对话文档部分。效果图也放入AI文档）
+
+问题1：（AI）
+先分解前端任务，分解为几个小目标，并找出学习方向
+
+问题2：
+了解如何设置图片背景，采用CSS方法实现
+
+问题3：
+做出搜索框，再网上找教程搜索flex布局来实现搜索框。做出基本样式后如何让搜索与文本框不分离以及去除搜索框的框体。之后设置圆角，在网上搜索了圆角的设置格式（radius）
+
+问题4：（AI）
+注意到题目有半透明黑色层来突出文本，询问了如何做出一个透明层，并了解了详细作用。写出来之后发现没起作用，最后发现是背景层顺序的问题。
+
+问题5：
+如何将下面搜索发现的内容居中放置于搜索框下面，还是采用flex来布局，学到了一个垂直方法—flex-direction: column;：将Flex容器的主轴方向从水平改为垂直。发现仍然不可以最后新增一div.bigContianer用flex的column来实现竖直排列
+
+问题6：（AI）
+发现搜索发现的tag无法自动换行，所以询问了实现自动换行的核心代码。但是换行之后发现未设置.sub的宽导致一行过长，解决之后实现了自动换行功能
+
+问题7：
+如何实现文本过长省略以及让其不自动换行 最后用overflow: hidden   ;text-overflow: ellipsis; white-space: nowrap;来实现 
+
+问题8：（AI）
+如何显⽰时间为当前时间，并且能够更新变化，询问其所需知识
+
+核心代码：
+const name = name.getSeconds().toString().padStart(2, '0');   作用把数转换为字符串，并确保它至少有2位，不足时前面补0
+setInterval(updateTime, 1000); 设置一个定时器，每秒自动更新时间显示
+
+去CSDN上看了看样例
+链接：https://blog.csdn.net/qq_40625778/article/details/88880786?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522ad572bce8e719f919151fb5f655a984a%2522%252C%2522scm%2522%253A%252220140713.130102334..%2522%257D&request_id=ad572bce8e719f919151fb5f655a984a&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~top_positive~default-1-88880786-null-null.142^v102^pc_search_result_base1&utm_term=html%E8%8E%B7%E5%8F%96%E5%BD%93%E5%89%8D%E6%97%B6%E9%97%B4&spm=1018.2226.3001.4187
+
+问题9：(AI)
+时间加载后原有的CSS没有实现因为采用的getelemtbyid 后使用getelementsbyclass后仍然不行
+核心原因：返回类型不同
+1. document.querySelector('.timenow')
+返回单个元素（第一个匹配的元素）
+
+可以直接操作：displayTime.textContent = "内容"
+适合操作特定元素
+2. document.getElementsByClassName('timenow')
+返回HTMLCollection（类数组对象，包含所有匹配元素）
+需要通过索引访问：elements[0].textContent = "内容"
+适合操作多个同类元素
+
+问题10：（AI）
+询问了为什么getmouth+1而 getday不+1的问题
+
+问题11：(AI)
+询问了搜索表单的提交的基本范例以及如何使所有tag都能放到搜索框搜索
+tags.forEach(tag => 
+
+问题12：(AI)
+询问了一下如何引入搜索引擎的样例，以及如何存储历史记录并返回
+
+问题13：
+虽然实现了存储历史记录并返回，但是必须刷新后才能返回上次记录
+
+问题14：
+发现右侧两个图标的位置无法用CSS改变 最后发现之前使CLASS后改成ID忘改了
+
+问题15：
+了解了引用math来实现随机选择
+
+
+
+
+
+
+
+
+
+

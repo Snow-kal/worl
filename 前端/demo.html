@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    
+    <div class="bigContainer">
+        <!-- 时间 -->
+        <div class="timenow">
+            正在加载...
+        </div>
+        <div class="datenow">
+            正在加载...
+        </div>        
+        <!-- 搜索框 -->
+        <div class="container">
+            <div class="search">
+                <button class="button1" type="button" id="searchsubmit">
+                    <img src="./css/search.png" alt="搜索" class="logoSearch">
+                </button>
+                <input type="text" placeholder="请输入内容" id="searchinput">
+                
+                <img src="./css/back.png" alt="返回" id="back">
+                <img src="./css/{EC722BC5-526D-4229-A868-B577B919EE39}.png" alt="热门" class="fire">
+                
+                
+            </div>
+        </div>
+        <!-- 搜索发现 -->
+        <div class="sub">
+            <p style="position: relative;right: 200px;color: aliceblue;font-size: 14px;">搜索发现:</p>
+            <div class="tagsgroup">
+                <button class="tag">家园工作室</button>
+                <button class="tag">南大家园</button>
+                <button class="tag">云家园</button>
+                <button class="tag">小家园传声机</button>
+                <button class="tag">研发组</button>
+                <button class="tag">设计组</button>
+                <button class="tag">产品组</button>
+                <button class="tag">游戏组</button>
+                <button class="tag">运营组</button>        
+            </div>
+        </div>
+        <br><br><br><br>
+        <select id="engineSelect">
+            <option value="baidu">百度</option>
+            <option value="google">谷歌</option>
+            <option value="bing">bing</option>
+        </select>
+        <!-- 历史记录 -->
+                <div id="historylist" style="display: none;">
+
+                </div>
+    </div>
+    <script src="./js/js.js"></script>
+</body>
+</html>
